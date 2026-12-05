@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('js')</script>
+  <title>Anonymising clinical text: why removing the names is not enough | Bilobe</title>
+  <meta name="description" content="Names are the easy part. Brand-name drugs, rare diagnoses and lab values can identify a patient too. How to pseudonymise clinical text safely.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bilobe">
+  <meta property="og:url" content="https://bilobe.eu/articles/anonymising-clinical-text.html">
+  <meta property="og:title" content="Anonymising clinical text: why removing the names is not enough | Bilobe">
+  <meta property="og:description" content="Names are the easy part. Brand-name drugs, rare diagnoses and lab values can identify a patient too. How to pseudonymise clinical text safely.">
+  <meta property="og:image" content="https://bilobe.eu/assets/og/bilobe-link-preview-graphic.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/logos/bilobe-logo-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Bilobe-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="wrap site-header__inner">
+      <a href="../index.html" class="site-header__brand" aria-label="Bilobe, home">
+        <img class="logo--default" src="../assets/logos/bilobe-logo-no-tagline.svg" alt="Bilobe" width="142" height="38">
+        <img class="logo--reversed" src="../assets/logos/bilobe-logo-no-tagline-reversed.svg" alt="Bilobe" width="142" height="38">
+      </a>
+      <button class="site-nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon icon--menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__links">
+          <li><a href="../index.html#products" data-i18n="nav_products">Products</a></li>
+          <li><a href="../index.html#capabilities" data-i18n="nav_features">Features</a></li>
+          <li><a href="../index.html#about" data-i18n="nav_about">About</a></li>
+          <li><a href="../index.html#people" data-i18n="nav_people">People</a></li>
+          <li><a href="../insights.html" data-i18n="nav_insights">Insights</a></li>
+        </ul>
+        <a href="../index.html#get-in-touch" class="btn btn--action btn--pill site-header__cta" data-i18n="nav_book_demo">Contact us</a>
+      </nav>
+    </div>
+  </header>
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main class="page">
+    <article class="post">
+      <header class="post-head">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../insights.html">Insights</a>
+          </nav>
+          <p class="post-head__meta"><span>Technology</span><time datetime="2026-12-05">5 December 2026</time><span>8 min read</span></p>
+          <h1 class="post-head__title">Anonymising clinical text: why removing the names is not enough</h1>
+          <p class="post-head__lead">Take the names out of a discharge letter and it still describes one person. A rare diagnosis, a brand-name drug, a lab value, a date: each can point back to a patient. This is a practical look at what de-identifying clinical text really involves, and at the choices we made when building a tool for it.</p>
+          <div class="byline">
+            <div class="byline__photo person__photo"><img src="../images/team/tommaso-buonocore.png" alt="" width="56" height="56"></div>
+            <div><p class="byline__name">Tommaso Buonocore</p><p class="byline__role">CTO, co-founder</p></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap post-body">
+        <div class="prose">
+          <h2>Pseudonymised is not anonymous</h2>
+          <p>Two words get used interchangeably in hospital data projects, and they do not mean the same thing. Under GDPR, data that can no longer be attributed to a person without additional information is pseudonymised, and it is still personal data.<sup class="fn"><a href="#note-1" id="ref-1">1</a></sup> Only data that is anonymous in the full sense, where the person is not identifiable by any means reasonably likely to be used, falls outside the regulation.</p>
+          <p>The distinction decides what you can do next. Sharing a text with a colleague in another institution, pasting it into an external service, attaching it to a ticket or using it in a publication all become much simpler when the text is genuinely anonymous. Until then, it has to be handled as the sensitive health data it is.</p>
+          <p>The European data protection authorities describe three ways anonymisation can fail: singling out an individual, linking records about the same person, and inferring information about them.<sup class="fn"><a href="#note-2" id="ref-2">2</a></sup> Clinical free text is a good place to see all three at work.</p>
+
+          <h2>Where clinical text gives patients away</h2>
+          <p>Everyone remembers to remove the name. The trouble starts with everything else a clinician writes down naturally.</p>
+          <ul>
+            <li><strong>Direct identifiers with a recognisable shape:</strong> tax codes, phone numbers, email addresses, IBANs, health card numbers, prescription and case numbers, device serial numbers. These are the easiest to catch, because they follow a pattern.</li>
+            <li><strong>Places and dates:</strong> a municipality, a postcode, a ward, a date of admission. Alone they say little. Together they narrow a population very quickly.</li>
+            <li><strong>Brand-name drugs:</strong> a prescription tells you the condition being treated, and some products are tied to very small patient groups.</li>
+            <li><strong>Rare diseases:</strong> a diagnosis of amyotrophic lateral sclerosis in a town of a few thousand people may identify someone on its own.</li>
+            <li><strong>Laboratory values:</strong> a sequence of exact results works like a fingerprint, particularly across several visits.</li>
+            <li><strong>Context:</strong> "the only head of neurology at the hospital" contains no name and no number, and it still identifies one person.</li>
+          </ul>
+
+          <figure>
+            <svg class="diagram" viewBox="0 0 580 400" role="img" aria-labelledby="fig1-t fig1-d">
+              <title id="fig1-t">What appears in a clinical text and how to treat it</title>
+              <desc id="fig1-d">Four rows. Direct identifiers are replaced. Quasi-identifiers are generalised or shifted. Clinical detail is generalised while keeping its meaning. Identification by context needs human review.</desc>
+              <defs><marker id="fig1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4z" class="diagram__head"/></marker></defs>
+              <text x="0" y="16" class="diagram__label">In the text</text>
+              <text x="315" y="16" class="diagram__label">What to do</text>
+              <g>
+                <rect x="0" y="32" width="265" height="72" rx="10" class="diagram__box"/>
+                <text x="16" y="62" class="diagram__title">Direct identifiers</text>
+                <text x="16" y="84" class="diagram__sub">Names, tax codes, phones, IBANs</text>
+                <line x1="275" y1="68" x2="303" y2="68" class="diagram__arrow" marker-end="url(#fig1-arrow)"/>
+                <rect x="315" y="32" width="265" height="72" rx="10" class="diagram__box"/>
+                <text x="331" y="62" class="diagram__title">Replace</text>
+                <text x="331" y="84" class="diagram__sub">Placeholder or invented value</text>
+              </g>
+              <g>
+                <rect x="0" y="120" width="265" height="72" rx="10" class="diagram__box"/>
+                <text x="16" y="150" class="diagram__title">Quasi-identifiers</text>
+                <text x="16" y="172" class="diagram__sub">Places, dates, age over 90</text>
+                <line x1="275" y1="156" x2="303" y2="156" class="diagram__arrow" marker-end="url(#fig1-arrow)"/>
+                <rect x="315" y="120" width="265" height="72" rx="10" class="diagram__box"/>
+                <text x="331" y="150" class="diagram__title">Generalise or shift</text>
+                <text x="331" y="172" class="diagram__sub">Keep the text useful</text>
+              </g>
+              <g>
+                <rect x="0" y="208" width="265" height="72" rx="10" class="diagram__box"/>
+                <text x="16" y="238" class="diagram__title">Clinical detail</text>
+                <text x="16" y="260" class="diagram__sub">Brand drugs, rare diseases, labs</text>
+                <line x1="275" y1="244" x2="303" y2="244" class="diagram__arrow" marker-end="url(#fig1-arrow)"/>
+                <rect x="315" y="208" width="265" height="72" rx="10" class="diagram__box"/>
+                <text x="331" y="238" class="diagram__title">Generalise, keep meaning</text>
+                <text x="331" y="260" class="diagram__sub">Active ingredient, category, band</text>
+              </g>
+              <g>
+                <rect x="0" y="296" width="265" height="72" rx="10" class="diagram__box diagram__box--dashed"/>
+                <text x="16" y="326" class="diagram__title">Context</text>
+                <text x="16" y="348" class="diagram__sub">"The only head of neurology"</text>
+                <line x1="275" y1="332" x2="303" y2="332" class="diagram__arrow" marker-end="url(#fig1-arrow)"/>
+                <rect x="315" y="296" width="265" height="72" rx="10" class="diagram__box diagram__box--key"/>
+                <text x="331" y="326" class="diagram__title diagram__title--key">Human review</text>
+                <text x="331" y="348" class="diagram__sub diagram__sub--key">No tool catches it for sure</text>
+              </g>
+            </svg>
+            <figcaption><b>Figure 1.</b> Four kinds of information in a clinical text, and the treatment each one calls for. Source: Bilobe.</figcaption>
+          </figure>
+
+          <p>The risk from quasi-identifiers is not theoretical. In an analysis of 1990 US census data, Latanya Sweeney found that five-digit ZIP code, sex and full date of birth were enough to single out 87% of the population.<sup class="fn"><a href="#note-3" id="ref-3">3</a></sup> More recently, Rocher and colleagues built a statistical model that estimated that 99.98% of Americans could be correctly re-identified in any dataset containing 15 demographic attributes, even when the dataset is incomplete.<sup class="fn"><a href="#note-4" id="ref-4">4</a></sup> This is the reasoning behind k-anonymity, which asks that every record be indistinguishable from at least k-1 others on the attributes an attacker could plausibly know.<sup class="fn"><a href="#note-5" id="ref-5">5</a></sup></p>
+          <p>None of this means de-identification cannot work. A systematic review of re-identification attacks on health data found that the evidence was dominated by small studies on data that had not been de-identified to any recognised standard, and that the only attack on data that had been succeeded on about 0.013% of records.<sup class="fn"><a href="#note-6" id="ref-6">6</a></sup> The lesson is that "done properly" covers a lot more ground than names.</p>
+          <p>The last item in Figure 1 is the uncomfortable one. No tool, rule-based or statistical, will catch every case of identification by context, and the benchmark corpora used by researchers reflect this: the 2014 i2b2/UTHealth de-identification corpus was annotated to a stricter standard than HIPAA, with extra categories such as professions.<sup class="fn"><a href="#note-7" id="ref-7">7</a></sup> That is why the final decision about sharing a text must stay with a person, and why a good tool makes that person's review easy instead of pretending to replace it.</p>
+
+          <h2>Masking or replacing</h2>
+          <p>There are two common ways to treat what you find. The first is masking: each identifier becomes a placeholder such as [NAME_1] or [CITY_1]. Numbering matters here. If two different people appear in a letter, they should stay distinguishable, otherwise a text about a patient and their spouse becomes unreadable.</p>
+          <p>The second is replacing: the identifier is swapped for a plausible invented one, a name of the same sex, a municipality in the same region, a date shifted backwards. The text keeps reading like a real clinical note, which helps when it will be read by people or fed to downstream software that expects natural language.</p>
+          <p>Neither is free. Replacement can hide that something was altered, so every substitution should remain reviewable. And because invented values change from one document to the next, the same person gets different names in two letters. If you need to go back to the original, for instance to attach the answers of an external classifier to the source text, you also need a correspondence table. That table is itself pseudonymised personal data, and whoever holds it holds the key to the whole exercise.</p>
+
+          <h2>Rules or models</h2>
+          <p>Named entity recognition models are the obvious tool for finding names in text, and they are very good at it. They also have a property that matters in this setting: their output is hard to explain and hard to reproduce exactly. If a name slips through, it is difficult to say why. On the benchmarks, a recurrent neural network reached an F1 score of 97.85 on the 2014 i2b2 data and 99.23 on a corpus drawn from MIMIC.<sup class="fn"><a href="#note-8" id="ref-8">8</a></sup></p>
+          <p>A rule-based engine is the opposite. It will miss things a model would catch, but the same input always gives the same output, every decision can be traced to a rule or a list, and the text never has to be sent to a model at all. For many hospital teams, being able to explain a decision to a data protection officer weighs as much as raw recall.</p>
+          <p>Rules have a respectable record. An early tool built on dictionaries, regular expressions and heuristics reached an estimated recall of 0.943 on a held-out set of nursing notes, ahead of a single human annotator (0.81). Its authors still concluded that it was probably not enough, on its own, to release medical data publicly.<sup class="fn"><a href="#note-9" id="ref-9">9</a></sup> Whichever approach you choose, a human check remains part of the process.</p>
+
+          <h2>How we approached it with Moss Anonymizer</h2>
+          <p>At Bilobe we built <a href="https://moss.bilobe.eu" target="_blank" rel="noopener">Moss Anonymizer</a> around these trade-offs. It is a web application: you paste a text, optionally list the terms you want hidden, and get the same text back with every personal datum replaced, together with a table that shows each substitution. It is a support tool for anonymisation, and the person using it remains the one who decides.</p>
+          <p>A few choices are worth describing, because they reflect the problems above.</p>
+          <ul>
+            <li><strong>Deterministic detection:</strong> more than two dozen detectors, combining patterns for Italian identifiers (tax codes, health cards, IBANs, plates and so on) with lists of municipalities and provinces from the national statistics institute, and of first names and surnames, applied with context rules. No AI model is involved in deciding what to mask.</li>
+            <li><strong>Drugs keep their meaning:</strong> a commercial name becomes its active ingredient, so "Cipralex" turns into "escitalopram" and the clinical content survives. Orphan drugs, which identify too much, are generalised to their therapeutic class instead.</li>
+            <li><strong>Rare diseases become categories:</strong> a named rare disease turns into a description such as "rare neurological disease".</li>
+            <li><strong>Laboratory values stay clinically plausible:</strong> in the version with substitutes, a value is replaced by a different one in the same clinical band, never crossing a threshold that would change the interpretation.</li>
+            <li><strong>Numbered placeholders or invented substitutes:</strong> you choose, and a downloadable table lets the data owner trace every replacement back.</li>
+            <li><strong>Nothing is stored:</strong> the text lives in memory only for the duration of the request. Logs record metadata such as lengths and counts, never the content. The application can also run inside your own infrastructure.</li>
+          </ul>
+          <figure>
+            <svg class="diagram" viewBox="0 0 580 440" role="img" aria-labelledby="fig2-t fig2-d">
+              <title id="fig2-t">From clinical text to a text that can be shared</title>
+              <desc id="fig2-d">Five steps from top to bottom: clinical text, detect, replace, review by a person, share or reuse. A correspondence table produced at the replace step is stored separately with restricted access.</desc>
+              <defs><marker id="fig2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4z" class="diagram__head"/></marker></defs>
+              <rect x="0" y="0" width="300" height="60" rx="10" class="diagram__box"/>
+              <text x="16" y="26" class="diagram__title">Clinical text</text>
+              <text x="16" y="47" class="diagram__sub">Letter, report, note</text>
+              <line x1="150" y1="64" x2="150" y2="91" class="diagram__arrow" marker-end="url(#fig2-arrow)"/>
+              <rect x="0" y="95" width="300" height="60" rx="10" class="diagram__box"/>
+              <text x="16" y="121" class="diagram__title">1. Detect</text>
+              <text x="16" y="142" class="diagram__sub">Patterns, lists, context rules</text>
+              <line x1="150" y1="159" x2="150" y2="186" class="diagram__arrow" marker-end="url(#fig2-arrow)"/>
+              <rect x="0" y="190" width="300" height="60" rx="10" class="diagram__box"/>
+              <text x="16" y="216" class="diagram__title">2. Replace</text>
+              <text x="16" y="237" class="diagram__sub">Placeholders or invented values</text>
+              <line x1="304" y1="220" x2="354" y2="220" class="diagram__arrow diagram__arrow--dashed" marker-end="url(#fig2-arrow)"/>
+              <rect x="360" y="190" width="220" height="60" rx="10" class="diagram__box diagram__box--dashed"/>
+              <text x="376" y="216" class="diagram__title">Correspondence table</text>
+              <text x="376" y="237" class="diagram__sub">Kept apart, limited access</text>
+              <line x1="150" y1="254" x2="150" y2="281" class="diagram__arrow" marker-end="url(#fig2-arrow)"/>
+              <rect x="0" y="285" width="300" height="60" rx="10" class="diagram__box diagram__box--key"/>
+              <text x="16" y="311" class="diagram__title diagram__title--key">3. Review</text>
+              <text x="16" y="332" class="diagram__sub diagram__sub--key">A person checks every change</text>
+              <line x1="150" y1="349" x2="150" y2="376" class="diagram__arrow" marker-end="url(#fig2-arrow)"/>
+              <rect x="0" y="380" width="300" height="60" rx="10" class="diagram__box"/>
+              <text x="16" y="406" class="diagram__title">Share or reuse</text>
+              <text x="16" y="427" class="diagram__sub">Only after verification</text>
+            </svg>
+            <figcaption><b>Figure 2.</b> A de-identification workflow with the human review built in. The correspondence table is itself personal data and is stored separately. Source: Bilobe.</figcaption>
+          </figure>
+
+          <div class="key-highlights">
+            <h4>Key takeaways</h4>
+            <ul>
+              <li>Pseudonymised data is still personal data under GDPR; only truly anonymous data is out of scope</li>
+              <li>In clinical text, names are the easy part: rare diagnoses, brand-name drugs, dates and lab values identify people too</li>
+              <li>Numbered placeholders and realistic substitutes both work, and each has costs you should know in advance</li>
+              <li>Rule-based detection is less flexible than a model, but explainable and reproducible, which matters when you answer to a DPO</li>
+              <li>No tool removes identification by context, so a person has to review the result before sharing</li>
+            </ul>
+          </div>
+
+          <h2>A short checklist before you share a text</h2>
+          <ol>
+            <li>Decide whether you need anonymous data or pseudonymised data, and who will hold the key if it is the latter.</li>
+            <li>Go beyond names: check places, dates, drug names, rare diagnoses and numeric values.</li>
+            <li>Read the result as a stranger would, looking for context that still points to one person.</li>
+            <li>Treat the output as personal data until a person has verified it.</li>
+            <li>Keep the correspondence table apart from the text, with access limited to the data owner.</li>
+          </ol>
+          <p>If you want to see how this behaves on the wording of your own documents, you can try the <a href="https://moss.bilobe.eu" target="_blank" rel="noopener">live demo of Moss Anonymizer</a>, which works without an account for a couple of short tests. And if you are working out a de-identification workflow for a hospital, a registry or a research project, write to us at <a href="mailto:info@bilobe.eu">info@bilobe.eu</a>. We are happy to talk it through, whether or not a tool is part of the answer.</p>
+
+          <section class="footnotes">
+            <h2>Notes</h2>
+            <ol>
+              <li id="note-1">Regulation (EU) 2016/679 (GDPR), Article 4(5) on pseudonymisation and recital 26 on anonymous information. <a href="#ref-1" aria-label="Back to text">↩</a></li>
+              <li id="note-2">Article 29 Data Protection Working Party, Opinion 05/2014 on Anonymisation Techniques (WP216). <a href="#ref-2" aria-label="Back to text">↩</a></li>
+              <li id="note-3">Sweeney L. <a href="https://dataprivacylab.org/projects/identifiability/paper1.pdf" target="_blank" rel="noopener">Simple demographics often identify people uniquely</a>. Carnegie Mellon University, Data Privacy Working Paper 3, 2000. <a href="#ref-3" aria-label="Back to text">↩</a></li>
+              <li id="note-4">Rocher L, Hendrickx JM, de Montjoye YA. <a href="https://doi.org/10.1038/s41467-019-10933-3" target="_blank" rel="noopener">Estimating the success of re-identifications in incomplete datasets using generative models</a>. Nature Communications 2019;10:3069. <a href="#ref-4" aria-label="Back to text">↩</a></li>
+              <li id="note-5">Sweeney L. k-anonymity: a model for protecting privacy. International Journal on Uncertainty, Fuzziness and Knowledge-Based Systems 2002;10(5):557-570. <a href="#ref-5" aria-label="Back to text">↩</a></li>
+              <li id="note-6">El Emam K, Jonker E, Arbuckle L, Malin B. <a href="https://doi.org/10.1371/journal.pone.0028071" target="_blank" rel="noopener">A systematic review of re-identification attacks on health data</a>. PLoS ONE 2011;6(12):e28071. <a href="#ref-6" aria-label="Back to text">↩</a></li>
+              <li id="note-7">Stubbs A, Uzuner Ö. Annotating longitudinal clinical narratives for de-identification: the 2014 i2b2/UTHealth corpus. Journal of Biomedical Informatics 2015;58(Suppl):S20-S29. <a href="#ref-7" aria-label="Back to text">↩</a></li>
+              <li id="note-8">Dernoncourt F, Lee JY, Uzuner O, Szolovits P. <a href="https://doi.org/10.1093/jamia/ocw156" target="_blank" rel="noopener">De-identification of patient notes with recurrent neural networks</a>. Journal of the American Medical Informatics Association 2017;24(3):596-606. <a href="#ref-8" aria-label="Back to text">↩</a></li>
+              <li id="note-9">Neamatullah I, Douglass MM, Lehman LH, et al. <a href="https://doi.org/10.1186/1472-6947-8-32" target="_blank" rel="noopener">Automated de-identification of free-text medical records</a>. BMC Medical Informatics and Decision Making 2008;8:32. <a href="#ref-9" aria-label="Back to text">↩</a></li>
+            </ol>
+          </section>
+        </div>
+
+        <aside class="post-aside" aria-label="Article details">
+          <div class="post-aside__inner">
+            <p class="post-aside__label">Details</p>
+            <dl class="post-aside__meta">
+              <div><dt>Published</dt><dd><time datetime="2026-12-05">5 December 2026</time></dd></div>
+              <div><dt>Reading time</dt><dd>8 min</dd></div>
+              <div><dt>Category</dt><dd>Technology</dd></div>
+              <div><dt>Author</dt><dd>Tommaso Buonocore</dd></div>
+            </dl>
+            <p class="post-aside__label">Share</p>
+            <div class="post-aside__share">
+              <button type="button" data-share hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+              <a href="mailto:?subject=Anonymising clinical text: why removing the names is not enough&amp;body=https://bilobe.eu/articles/anonymising-clinical-text.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
+              <button type="button" data-copy-link data-copied="Link copied"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copy link</span></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <section class="journal journal--related" aria-labelledby="related-title">
+      <div class="wrap">
+        <div class="journal__head">
+          <h2 class="journal__heading" id="related-title"><span>More from Bilobe</span></h2>
+          <a class="journal__all" href="../insights.html"><span>All insights</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="journal__list">
+        <article class="journal__item">
+          <a class="journal__link" href="xai-clinical.html">
+            <p class="journal__meta"><span>Research</span><time datetime="2025-03-10">10 March 2025</time></p>
+            <h3 class="journal__title">Explainable AI in clinical decision support</h3>
+            <p class="journal__excerpt">How XAI techniques are reshaping clinician trust, and why transparency is the next frontier for medical AI adoption.</p>
+            <span class="journal__more"><span>Read article</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </article>
+        <article class="journal__item">
+          <a class="journal__link" href="eu-ai-act.html">
+            <p class="journal__meta"><span>Policy</span><time datetime="2025-02-18">18 February 2025</time></p>
+            <h3 class="journal__title">EU AI Act: what it means for healthtech startups</h3>
+            <p class="journal__excerpt">A practical guide to the new EU AI Act requirements for high-risk medical AI systems, from risk classification to conformity assessment.</p>
+            <span class="journal__more"><span>Read article</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </article>
+        <article class="journal__item">
+          <a class="journal__link" href="viralingo.html">
+            <p class="journal__meta"><span>Technology</span><time datetime="2025-01-22">22 January 2025</time></p>
+            <h3 class="journal__title">ViraLingo: predicting viral variants with pan-viral LLMs</h3>
+            <p class="journal__excerpt">Our collaboration with the University of Florida on a language model trained on HIV, hepatitis and coronavirus genomes to predict dangerous variants.</p>
+            <span class="journal__more"><span>Read article</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__top">
+        <a href="../index.html" class="site-footer__brand" aria-label="Bilobe, home">
+          <img src="../assets/logos/bilobe-logo-completo-reversed.svg" alt="Bilobe. Trustworthy. For healthcare. European." width="260" height="83">
+        </a>
+        <div class="site-footer__trust">
+          <p class="secure-badge">
+            <svg class="secure-badge__lock" viewBox="0 0 48 58" aria-hidden="true">
+              <defs><linearGradient id="secure-badge-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cd687"/><stop offset="1" stop-color="#30b092"/></linearGradient></defs>
+              <path class="secure-badge__shackle" d="M12 27V17a12 12 0 0 1 24 0v10"/>
+              <rect x="3" y="25" width="42" height="31" rx="7" fill="url(#secure-badge-fill)"/>
+              <path class="secure-badge__check" d="m15 41 6 6 12-12"/>
+            </svg>
+            <span class="secure-badge__text"><b>Secure</b><span>SSL encryption</span></span>
+          </p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="site-footer__nav">
+          <li><a href="../index.html#products" data-i18n="nav_products">Products</a></li>
+          <li><a href="../index.html#capabilities" data-i18n="nav_features">Features</a></li>
+          <li><a href="../index.html#about" data-i18n="nav_about">About</a></li>
+          <li><a href="../index.html#people" data-i18n="nav_people">People</a></li>
+          <li><a href="../insights.html" data-i18n="nav_insights">Insights</a></li>
+          <li><a href="../index.html#get-in-touch" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__legal">Bilobe SRL · Via Ferrata 5, 27100 Pavia (PV), Italia · P.IVA/C.F. 03039860188 · REA PV-341149 · Capitale sociale € 10.000 ·
+        <a href="mailto:info@bilobe.eu">info@bilobe.eu</a> · PEC <a href="mailto:bilobe@namirialpec.it">bilobe@namirialpec.it</a></p>
+      <p class="site-footer__copy"><span>© 2026 Bilobe SRL</span><a href="../privacy.html" data-i18n="footer_privacy">Privacy &amp; cookies</a><a href="#" data-consent-open hidden data-i18n="footer_cookie_settings">Cookie settings</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/chrome.js" defer></script>
+  <script src="../assets/js/consent.js" defer></script>
+</body>
+
+</html>
