@@ -98,6 +98,10 @@
 
 .byline { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-8); }
 .byline__photo.person__photo { flex: none; width: 56px; height: 56px; aspect-ratio: 1; border-radius: 50%; }
+/* Author photo keeps its original colours (the duotone is for the Team section) */
+.byline__photo.person__photo { background: none; }
+.byline__photo.person__photo img { filter: none; mix-blend-mode: normal; }
+.byline__photo.person__photo::after { display: none; }
 .byline__name { margin: 0; font: 600 16px/24px var(--font-sans); color: var(--ink); }
 .byline__role { margin: 0; font: 400 14px/20px var(--font-sans); color: var(--ink-muted); }
 
