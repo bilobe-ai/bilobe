@@ -805,12 +805,7 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 .contact__email:focus-visible { outline: 2px solid var(--lime); outline-offset: 6px; }
 
 .contact__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
-.contact__copy { background: transparent; }
-.contact__copy .icon { width: 18px; height: 18px; }
-.contact__copy.is-done { border-color: var(--lime); }
 .contact .btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-
-.contact__note { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-8); font: 400 14px/20px var(--font-sans); color: rgba(255, 255, 255, 0.72); }
 
 .contact__side-label { margin: 0 0 var(--space-4); font: 600 12px/16px var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.84); }
 .contact__topics { margin: 0; padding: 0; list-style: none; counter-reset: topic; border-top: 1px solid rgba(255, 255, 255, 0.2); }
