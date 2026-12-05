@@ -173,6 +173,16 @@
     update();
   }
 
+  // ---------- Share: native share sheet where the browser has one, otherwise the button stays hidden ----------
+  document.querySelectorAll('[data-share]').forEach(btn => {
+    if (!navigator.share) return;
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      const h1 = document.querySelector('h1');
+      try { await navigator.share({ title: h1 ? h1.textContent.trim() : document.title, url: location.href }); } catch (e) { /* dismissed */ }
+    });
+  });
+
   // ---------- Copy link ----------
   document.querySelectorAll('[data-copy-link]').forEach(btn => {
     const label = btn.querySelector('span');

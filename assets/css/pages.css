@@ -166,6 +166,7 @@
   cursor: pointer;
 }
 .post-aside__share a:hover span, .post-aside__share button:hover span { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--leaf); }
+.post-aside__share [hidden] { display: none; }
 .post-aside__share :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 .journal--related { background: radial-gradient(720px 460px at 90% 20%, #d9efe8 0%, rgba(217, 239, 232, 0) 70%), var(--surface-raised); }
