@@ -233,6 +233,19 @@
 /* Figure: diagram, chart or screenshot (no photographs), with caption and source. */
 .prose figure { margin-top: var(--space-12); margin-bottom: var(--space-12); }
 .prose figure img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); background: var(--surface-raised); }
+.prose figure .diagram { display: block; width: 100%; max-width: 600px; height: auto; overflow: visible; }
+.diagram text { font-family: var(--font-sans); }
+.diagram__label { font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; fill: var(--ink-muted); }
+.diagram__title { font-size: 16px; font-weight: 600; fill: var(--ink); }
+.diagram__sub { font-size: 14px; fill: var(--ink-muted); }
+.diagram__box { fill: var(--surface-raised); stroke: var(--line); stroke-width: 1.5; }
+.diagram__box--dashed { fill: none; stroke: var(--ink-muted); stroke-dasharray: 5 4; }
+.diagram__box--key { fill: #013b48; stroke: #013b48; }
+.diagram__title--key { fill: #ffffff; }
+.diagram__sub--key { fill: #cfe7e3; }
+.diagram__arrow { stroke: var(--leaf); stroke-width: 2; fill: none; }
+.diagram__arrow--dashed { stroke-dasharray: 5 4; }
+.diagram__head { fill: var(--leaf); }
 .prose figcaption, .prose .table-caption { margin-top: var(--space-3); font: 400 14px/20px var(--font-sans); color: var(--ink-muted); }
 .prose figcaption b, .prose .table-caption b { font-weight: 600; color: var(--ink); }
 
