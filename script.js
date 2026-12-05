@@ -3,7 +3,7 @@ const TRANSLATIONS = {
   en: {
     nav_features: 'Features', nav_products: 'Products',
     nav_insights: 'Insights', nav_about: 'About', nav_people: 'People',
-    nav_contact: 'Contact', nav_book_demo: 'Book a demo',
+    nav_contact: 'Contact', nav_book_demo: 'Contact us',
     hero_title_1: 'Trustworthy.', hero_title_2: 'For healthcare.',
     hero_sub: 'Compliant, explainable AI for clinicians, patient protection and healthcare delivery.',
     hero_cta: 'Explore our products',
@@ -98,13 +98,12 @@ const TRANSLATIONS = {
     contact_intro: 'Whether you\'re looking to integrate AI into your clinical workflow, explore a research collaboration, or simply learn more about what we do — we\'d love to hear from you.',
     contact_service1: 'AI solutions for healthcare organizations',
     contact_service3: 'Research collaborations and partnerships', contact_service4: 'Custom NLP and XAI for clinical data',
-    trust_response: 'Response within 2 business days', trust_confidential: 'Confidential by default',
-    contact_topics: 'Write to us about', footer_privacy: 'Privacy & cookies', footer_cookie_settings: 'Cookie settings', contact_compose: 'Write to us', contact_copy: 'Copy address',
+    contact_topics: 'Write to us about', footer_privacy: 'Privacy & cookies', footer_cookie_settings: 'Cookie settings', contact_compose: 'Write to us',
   },
   it: {
     nav_features: 'Caratteristiche', nav_products: 'Prodotti',
     nav_insights: 'Approfondimenti', nav_about: 'Chi Siamo', nav_people: 'Team',
-    nav_contact: 'Contatti', nav_book_demo: 'Prenota una demo',
+    nav_contact: 'Contatti', nav_book_demo: 'Contattaci',
     hero_title_1: 'Affidabile.', hero_title_2: 'Per la sanità.',
     hero_sub: 'AI conforme e spiegabile per i clinici, la tutela dei pazienti e l\'erogazione delle cure.',
     hero_cta: 'Esplora i nostri prodotti',
@@ -199,8 +198,7 @@ const TRANSLATIONS = {
     contact_intro: 'Che tu voglia integrare l\'IA nel tuo flusso di lavoro clinico, esplorare una collaborazione di ricerca, o semplicemente saperne di più su ciò che facciamo — ci farebbe piacere sentirti.',
     contact_service1: 'Soluzioni AI per organizzazioni sanitarie',
     contact_service3: 'Collaborazioni e partnership di ricerca', contact_service4: 'NLP e XAI personalizzati per dati clinici',
-    trust_response: 'Risposta entro 2 giorni lavorativi', trust_confidential: 'Riservatezza come regola',
-    contact_topics: 'Scrivici per', footer_privacy: 'Privacy e cookie', footer_cookie_settings: 'Impostazioni cookie', contact_compose: 'Scrivici', contact_copy: 'Copia indirizzo',
+    contact_topics: 'Scrivici per', footer_privacy: 'Privacy e cookie', footer_cookie_settings: 'Impostazioni cookie', contact_compose: 'Scrivici',
   }
 };
 
