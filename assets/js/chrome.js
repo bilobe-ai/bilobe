@@ -158,12 +158,13 @@
 
   // ---------- Article reading progress ----------
   const progress = document.querySelector('.read-progress');
-  const prose = document.querySelector('.prose');
-  if (progress && prose) {
+  // Bilingual articles hold one .prose per language; measure the one on screen.
+  const visible = sel => Array.from(document.querySelectorAll(sel)).find(el => el.getClientRects().length) || document.querySelector(sel);
+  if (progress && document.querySelector('.prose')) {
     let ticking = false;
     const update = () => {
       ticking = false;
-      const r = prose.getBoundingClientRect();
+      const r = visible('.prose').getBoundingClientRect();
       const total = r.height - window.innerHeight * 0.6;
       const p = Math.min(1, Math.max(0, (window.innerHeight * 0.3 - r.top) / Math.max(1, total)));
       progress.style.setProperty('--p', p.toFixed(4));
@@ -178,7 +179,7 @@
     if (!navigator.share) return;
     btn.hidden = false;
     btn.addEventListener('click', async () => {
-      const h1 = document.querySelector('h1');
+      const h1 = visible('h1');
       try { await navigator.share({ title: h1 ? h1.textContent.trim() : document.title, url: location.href }); } catch (e) { /* dismissed */ }
     });
   });

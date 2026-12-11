@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>document.documentElement.classList.add('js')</script>
+  <title>When is a clinical record truly anonymous? | Bilobe</title>
+  <meta name="description" content="Removing names and tax codes does not make a clinical record anonymous. Quasi-identifiers, recent rulings and what to check before sharing health data.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Bilobe">
+  <meta property="og:url" content="https://bilobe.eu/articles/anonymous-clinical-records.html">
+  <meta property="og:title" content="When is a clinical record truly anonymous? | Bilobe">
+  <meta property="og:description" content="Removing names and tax codes does not make a clinical record anonymous. Quasi-identifiers, recent rulings and what to check before sharing health data.">
+  <meta property="og:image" content="https://bilobe.eu/assets/og/bilobe-link-preview-graphic.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/logos/bilobe-logo-icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/Bilobe-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="wrap site-header__inner">
+      <a href="../index.html" class="site-header__brand" aria-label="Bilobe, home">
+        <img class="logo--default" src="../assets/logos/bilobe-logo-no-tagline.svg" alt="Bilobe" width="142" height="38">
+        <img class="logo--reversed" src="../assets/logos/bilobe-logo-no-tagline-reversed.svg" alt="Bilobe" width="142" height="38">
+      </a>
+      <button class="site-nav__burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg class="icon icon--menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__links">
+          <li><a href="../index.html#products" data-i18n="nav_products">Products</a></li>
+          <li><a href="../index.html#capabilities" data-i18n="nav_features">Features</a></li>
+          <li><a href="../index.html#about" data-i18n="nav_about">About</a></li>
+          <li><a href="../index.html#people" data-i18n="nav_people">People</a></li>
+          <li><a href="../insights.html" data-i18n="nav_insights">Insights</a></li>
+        </ul>
+        <button class="lang-switch" id="lang-toggle" type="button" aria-label="Switch language / Cambia lingua">
+          <span class="lang-switch__option active" data-lang="en">EN</span>
+          <span aria-hidden="true">/</span>
+          <span class="lang-switch__option" data-lang="it">IT</span>
+        </button>
+        <a href="../index.html#get-in-touch" class="btn btn--action btn--pill site-header__cta" data-i18n="nav_book_demo">Contact us</a>
+      </nav>
+    </div>
+  </header>
+  <div class="read-progress" aria-hidden="true"></div>
+
+  <main class="page">
+    <!-- English -->
+    <article class="post" data-lang-block="en">
+      <header class="post-head">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../insights.html">Insights</a>
+          </nav>
+          <p class="post-head__meta"><span>Policy</span><time datetime="2026-12-11">11 December 2026</time><span>12 min read</span></p>
+          <h1 class="post-head__title">When is a clinical record truly anonymous?</h1>
+          <p class="post-head__lead">Health data can reveal who a patient is even after the direct identifiers have been removed. This is why anonymisation takes much more than deleting names and tax codes.</p>
+          <div class="byline">
+            <div class="byline__photo person__photo"><img src="../images/team/tommaso-buonocore.png" alt="" width="56" height="56"></div>
+            <div><p class="byline__name">Tommaso Buonocore</p><p class="byline__role">CTO, co-founder</p></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap post-body">
+        <div class="prose">
+          <p>Removing the first name, the surname and the tax code from a clinical record does not make it anonymous.</p>
+          <p>Even without direct identifiers, a set of apparently harmless details can be enough to point to one person. Age, occupation, place of residence, the dates of clinical events and the features of a condition can all become indirect identifiers when they are taken together.</p>
+          <p>Picture an entirely invented case: a 43-year-old woman who teaches the violin, lives in a town of 2,000 people and was admitted to hospital in March with a rare neurological condition after a road accident.</p>
+          <p>No name, no surname, no tax code. Yet a colleague, a neighbour or anyone who followed the local news might recognise her from these details alone.</p>
+          <p>Once she has been identified, everything else in the record becomes readable as hers too: medical history, diagnoses, treatments and comorbidities.</p>
+          <p>This is the problem of re-identification: <strong>health data can go on identifying a person even after the direct identifiers have been removed.</strong></p>
+
+          <h2>Quasi-identifiers: harmless details that, together, reveal an identity</h2>
+          <p>In data protection, <em>quasi-identifiers</em> are attributes that do not necessarily identify a person on their own but that, combined, can narrow the field until that person becomes recognisable.</p>
+          <p>Some of the most common are:</p>
+          <ul>
+            <li>age and sex;</li>
+            <li>postcode and area of residence;</li>
+            <li>dates of birth, admission and surgery;</li>
+            <li>occupation and social role;</li>
+            <li>rare diagnoses and unusual clinical conditions;</li>
+            <li>personal or public events that are easy to recognise.</li>
+          </ul>
+          <p>The risk is not just theoretical. A study based on the 2000 US census estimated that sex, ZIP code and full date of birth together were unique for 63% of US residents.<sup class="fn"><a href="#note-1" id="ref-1">1</a></sup> Another study, published in 2019, estimated that 15 demographic attributes were enough to re-identify people correctly in 99.98% of cases.<sup class="fn"><a href="#note-2" id="ref-2">2</a></sup></p>
+          <p>These results concern the US population and cannot simply be transferred to Italy. They do show a general principle: <strong>a combination of apparently anonymous details can have a very high power to identify.</strong></p>
+          <p>In healthcare the problem is particularly relevant, above all when working with clinical documents written as free text, such as reports, discharge letters and medical histories.</p>
+          <p>In these documents, identifying information is not necessarily collected in structured fields. It can be scattered through the text, inside clinical descriptions and references to personal events.</p>
+          <p>Some examples:</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th scope="col">In the document</th><th scope="col">Risk of identification</th><th scope="col">Possible action</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Date of birth, admission or surgery</td><td>Pins down precise moments that can be cross-checked with other information</td><td>Use age bands, time intervals or shifted dates</td></tr>
+                <tr><td>Municipality, postcode or referring ward</td><td>Narrows the number of people who could be concerned</td><td>Generalise the geographical area or remove the detail</td></tr>
+                <tr><td>Occupation or public role</td><td>Can make a person recognisable in a small community</td><td>Remove or generalise the information</td></tr>
+                <tr><td>Rare diagnosis or unusual clinical picture</td><td>Can identify an individual within a very small population</td><td>Assess the case, aggregate the information or exclude the record</td></tr>
+                <tr><td>Accidents, news events or twin births</td><td>Can allow links to public news or social media posts</td><td>Remove narrative details that are not needed</td></tr>
+                <tr><td>Information about relatives</td><td>Can identify the patient or expose personal data of third parties</td><td>Remove information not relevant to the purpose</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption"><b>Table 1.</b> Quasi-identifiers that often appear in clinical free text, the risk they carry and how they can be treated. Source: Bilobe.</p>
+          <p>The real weak point, then, is rare combinations. A system that only looks for names, surnames and tax codes will struggle to catch them, because none of the attributes, taken on its own, necessarily looks identifying.</p>
+
+          <h2>Anonymisation and pseudonymisation: a fundamental distinction</h2>
+          <p>To understand what is at stake, two concepts that are often confused need to be kept apart: anonymisation and pseudonymisation.</p>
+          <p>Data that is truly anonymous can no longer be related to an identified or identifiable natural person, and for that reason it falls outside the scope of the GDPR.<sup class="fn"><a href="#note-3" id="ref-3">3</a></sup></p>
+          <p>Pseudonymisation, on the other hand, means replacing direct identifiers with something else, such as a unique code. The data remains personal data, even if the identity of the person is not immediately visible.</p>
+          <p>For example, replacing a patient's name with an alphanumeric code may stop anyone from reading their identity at a glance, but it does not necessarily remove the possibility of recognising them through other information, or by linking the code to other records.</p>
+          <p>The distinction has concrete consequences.</p>
+          <p>The Italian data protection authority, the Garante per la protezione dei dati personali, restated it in decision no. 710 of 23 September 2026, which fined IQVIA 7 million euros.<sup class="fn"><a href="#note-4" id="ref-4">4</a></sup></p>
+          <p>The case concerned data on about one million patients of 800 general practitioners. Replacing the identifiers with codes was not enough to make the data anonymous: the ability to follow individual patients over time, and the level of detail of the information, made it possible under certain conditions to re-identify them.</p>
+          <p>European case law has also helped to clarify the issue.</p>
+          <p>In its judgment of 4 September 2025 in <em>EDPS v SRB</em>, the Court of Justice of the European Union held that pseudonymised data is not necessarily personal data for every party that receives it.<sup class="fn"><a href="#note-5" id="ref-5">5</a></sup> The assessment depends on whether that recipient can actually identify the person concerned by means reasonably likely to be used.</p>
+          <p>The duty to inform data subjects, however, is assessed from the point of view of the party that transmits the data, at the time the data is collected. An organisation cannot dismiss the question by saying that the data will be anonymous for the recipient.</p>
+
+          <h3>How to assess the risk of re-identification</h3>
+          <p>The draft guidelines on anonymisation that the European Data Protection Board adopted for public consultation in 2026 set out three criteria for testing whether a dataset can be considered anonymous:<sup class="fn"><a href="#note-6" id="ref-6">6</a></sup></p>
+          <ol>
+            <li><strong>Record isolation (singling out):</strong> can a single individual be picked out through a combination of attributes?</li>
+            <li><strong>Linkage:</strong> can a record be associated with information about the same person held in other datasets?</li>
+            <li><strong>Inference:</strong> can specific information about an individual be deduced from the available data?</li>
+          </ol>
+          <p>These three criteria help move beyond a superficial assessment based only on whether direct identifiers are present or absent.</p>
+          <p>The aim is not to prove that nobody, under any circumstances, could ever identify a person. It is to assess whether identification is reasonably possible, given the information available, the context and the means that could be used.</p>
+
+          <h2>The trade-off between anonymisation and clinical value</h2>
+          <p>One aspect of anonymisation is often underestimated: fully protecting a person's identity and keeping the informational value of their data intact are two goals that can conflict.</p>
+          <p>The more the information is altered to reduce the risk of re-identification, the more likely it is that details which matter clinically and scientifically will be lost.</p>
+          <p>Take a patient with a rare disease. Their exact age, the sequence of clinical events, the response to a given treatment, the presence of comorbidities and some specific features of the diagnosis may all be essential to a scientific study.</p>
+          <p>Yet it is precisely these features, above all when taken together, that can make the patient recognisable.</p>
+          <p>To reduce the risk, one could generalise the age, approximate the dates, remove geographical information, simplify the diagnosis and drop the details of the clinical history. Go far enough in that direction, though, and the information that makes the case interesting for research disappears as well.</p>
+          <p>The problem is even clearer with rare diseases, where the specificity of the clinical picture is often the main value of the data.</p>
+          <p><strong>Clinical data stripped of every potentially distinctive detail may also be stripped of most of its usefulness.</strong></p>
+          <p>Anonymisation does not have to mean destroying information. Some techniques preserve a significant part of the statistical and scientific value of data, through aggregation, selective generalisation and targeted transformations. The point is that every transformation should also be judged by its impact on how usable the data remains.</p>
+          <p>There is no universal solution, and no transformation guarantees both the highest level of protection and the full clinical detail.</p>
+          <p>The problem can be read as a balance between two dimensions:</p>
+          <ul>
+            <li><strong>Privacy:</strong> how hard is it to identify the person again from the available data?</li>
+            <li><strong>Utility:</strong> how meaningful does the information remain for the clinical, scientific or statistical purpose it was collected for?</li>
+          </ul>
+          <p>Reducing the risk of identification further may require a progressive loss of information. Keeping every original detail, on the other hand, may preserve scientific value but also keep the risk of re-identification high.</p>
+          <p>The challenge is not to make data anonymous at any cost, but to find a transformation that is proportionate to the intended use and to the risk to be managed.</p>
+          <p>This calls for an assessment that cannot be purely technological. The people who understand what the information means clinically have to take part: clinicians, researchers, data protection officers and information systems specialists.</p>
+          <p>In other words, knowing what to remove is not enough. You need to know which information can be transformed, which must be kept, and how much loss of detail is acceptable for the purpose of the processing.</p>
+          <p><strong>The goal is not the most anonymous dataset possible, but the best possible balance between protecting people and preserving the value of the data, within the legal requirements for anonymisation.</strong></p>
+          <p>This is exactly where tools that can find quasi-identifiers, suggest generalisations and estimate residual risk can make a difference.</p>
+
+          <h2>Before sharing clinical data: what should a hospital do?</h2>
+          <p>The question to ask before transferring health data should not simply be "have we removed the names?".</p>
+          <p>The right question is: <strong>could whoever receives this data, given the information available to them, identify any of the people concerned?</strong></p>
+          <p>Answering it requires a structured assessment. These are some of the essential steps:</p>
+          <ol>
+            <li><strong>Limit the data to what is strictly necessary.</strong> Every piece of information shared must be relevant to the stated purpose. Details that do not serve that purpose should be left out.</li>
+            <li><strong>Find the quasi-identifiers.</strong> The analysis should cover both structured fields and the free text of clinical documents. Free text is where identifying information that is hard to catch tends to hide.</li>
+            <li><strong>Generalise the information.</strong> Dates, ages and places can be turned into ranges or broader categories when the original level of detail is not essential.</li>
+            <li><strong>Handle rare cases.</strong> Uncommon diagnoses, unusual clinical pictures and very specific combinations of attributes need a dedicated assessment. Sometimes it may be necessary to aggregate the information, reduce its detail or exclude the record.</li>
+            <li><strong>Consider the recipient.</strong> The risk also depends on the external information the recipient can access, the databases they can consult and the knowledge they can reasonably use.</li>
+            <li><strong>Document the assessment with the DPO.</strong> If it cannot be shown that the data is actually anonymous, it must be treated as personal data, with the applicable safeguards: legal basis, privacy notice, a data protection impact assessment where needed, and processing agreements.</li>
+            <li><strong>Consider alternatives to transferring the data.</strong> In some projects it may be better to bring the analysis tools to where the data lives, rather than moving the data to an external environment.</li>
+          </ol>
+          <p>None of these decisions can be separated from the purpose the data will serve. A transformation that is acceptable for aggregate epidemiological statistics may not be acceptable for a study of how a rare disease progresses, where the timeline of events and the individual features of the clinical picture are essential.</p>
+          <p>The assessment therefore has to weigh the risk of re-identification and the loss of information introduced by the transformations at the same time.</p>
+          <p><strong>Measuring how much data was removed is not enough: you need to understand how much clinical value was kept.</strong></p>
+
+          <h2>Moss Anonymizer: supporting the anonymisation of clinical documents</h2>
+          <p>This is where <strong>Moss Anonymizer</strong> comes in: the solution developed by Bilobe to help healthcare organisations anonymise biomedical data.</p>
+          <p>Moss is designed to go beyond finding names, surnames and other direct identifiers. It supports the anonymisation process with three main functions:</p>
+          <ul>
+            <li><strong>Finding quasi-identifiers:</strong> it flags potentially revealing information even when it is not a direct identifier.</li>
+            <li><strong>Generalising concepts:</strong> it turns specific information into broader categories, with reference to domain ontologies.</li>
+            <li><strong>Estimating residual risk:</strong> when its agentic AI component is enabled, it helps calculate the risk of re-identification of the data after the transformations.</li>
+          </ul>
+          <p>These functions matter particularly for clinical documents, because they make it possible to tackle the problem by looking not only at direct identifiers but also at indirect information and its context.</p>
+          <p>Generalisation in particular should not be read as simply deleting content. Mapping a specific piece of information to a broader category lets you adjust the level of detail while trying to preserve its clinical meaning.</p>
+          <p>It is important to be clear about the role of the tool: <strong>Moss does not certify on its own that a dataset is anonymous, and it does not replace the organisation's assessment.</strong></p>
+          <p>It gives technological support to the people carrying out the analysis: finding the critical elements, weighing the possible transformations and documenting the decisions.</p>
+          <p>Responsibility for the final assessment stays with the organisation that processes the data.</p>
+
+          <h3>An architecture that adapts to your infrastructure</h3>
+          <p>How the analysis is carried out matters too. Clinical data is particularly sensitive, and the technical architecture has to take account of the security policies and infrastructure the organisation already has.</p>
+          <p>The agentic component of Moss can be integrated in several ways:</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th scope="col">Available infrastructure</th><th scope="col">Where the model runs</th><th scope="col">What to consider</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Hardware available at the organisation</td><td>Directly on the local infrastructure</td><td>The data stays inside the organisation</td></tr>
+                <tr><td>Agreement with an external provider</td><td>At the provider already in use, which Moss integrates with</td><td>Check that existing agreements also cover this processing</td></tr>
+                <tr><td>No infrastructure or agreement available</td><td>On models hosted by Bilobe, in a high-availability data centre</td><td>A direct agreement with Bilobe is needed</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption"><b>Table 2.</b> Deployment options for the agentic component of Moss Anonymizer. Source: Bilobe.</p>
+          <p>In the last two scenarios, the data to be analysed leaves the hospital before the anonymisation process is complete.</p>
+          <p>This step is crucial from a data protection point of view: during transfer and analysis, the information must still be treated as personal data. The processing agreements and the related safeguards therefore have to be in place before going ahead.</p>
+          <p>To see how Moss Anonymizer works, there is a <strong>demo based on synthetic data</strong> at <a href="https://moss.bilobe.eu" target="_blank" rel="noopener">moss.bilobe.eu</a>.</p>
+
+          <h2>Protecting patients, making the most of clinical data</h2>
+          <p>Protecting patient confidentiality and using clinical data for research, innovation and new health services are not incompatible goals.</p>
+          <p>Reconciling them, though, takes the right tools, verifiable processes and different kinds of expertise working together: healthcare professionals, DPOs, IT managers, researchers and developers of clinical language technologies.</p>
+          <p>Bilobe develops trustworthy artificial intelligence solutions, designed to comply with the rules on processing clinical data.</p>
+          <p>That is why we want to work with <strong>hospitals, research centres and companies</strong> that are ready to take on the anonymisation of health data in practice.</p>
+          <p>A possible starting point is a pilot project on one specific type of clinical document, with the analysis of quasi-identifiers and the assessment of re-identification risk built in from the earliest stages.</p>
+          <p>The aim is to build, together, a process that protects patients without giving up the informational value of their data.</p>
+          <p><strong>If your organisation is facing this challenge, let's talk.</strong> Write to us at <a href="mailto:info@bilobe.eu">info@bilobe.eu</a>.</p>
+
+          <section class="footnotes">
+            <h2>Notes</h2>
+            <ol>
+              <li id="note-1">Golle P. <a href="https://crypto.stanford.edu/~pgolle/papers/census.html" target="_blank" rel="noopener">Revisiting the uniqueness of simple demographics in the US population</a>. Proceedings of the 5th ACM Workshop on Privacy in Electronic Society (WPES), 2006. <a href="#ref-1" aria-label="Back to text">↩</a></li>
+              <li id="note-2">Rocher L, Hendrickx JM, de Montjoye YA. <a href="https://doi.org/10.1038/s41467-019-10933-3" target="_blank" rel="noopener">Estimating the success of re-identifications in incomplete datasets using generative models</a>. Nature Communications 2019;10:3069. <a href="#ref-2" aria-label="Back to text">↩</a></li>
+              <li id="note-3">Regulation (EU) 2016/679 (GDPR), recital 26 on anonymous information and Article 4(5) on pseudonymisation. <a href="#ref-3" aria-label="Back to text">↩</a></li>
+              <li id="note-4">Garante per la protezione dei dati personali, decision no. 710 of 23 September 2026. <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10302141" target="_blank" rel="noopener">Press release of 2 October 2026</a> (in Italian). <a href="#ref-4" aria-label="Back to text">↩</a></li>
+              <li id="note-5">Court of Justice of the European Union, judgment of 4 September 2025, <a href="https://curia.europa.eu/juris/liste.jsf?num=C-413/23&amp;language=en" target="_blank" rel="noopener"><em>European Data Protection Supervisor v Single Resolution Board</em>, case C-413/23 P</a>. <a href="#ref-5" aria-label="Back to text">↩</a></li>
+              <li id="note-6">European Data Protection Board. <a href="https://www.edpb.europa.eu/system/files_en?file=2026-09%2Fedpb_guidelines_202602_anonymisation_v1_en_0.pdf" target="_blank" rel="noopener">Guidelines 02/2026 on anonymisation</a>, version 1.0, adopted for public consultation on 7 July 2026. <a href="#ref-6" aria-label="Back to text">↩</a></li>
+            </ol>
+          </section>
+        </div>
+
+        <aside class="post-aside" aria-label="Article details">
+          <div class="post-aside__inner">
+            <p class="post-aside__label">Details</p>
+            <dl class="post-aside__meta">
+              <div><dt>Published</dt><dd><time datetime="2026-12-11">11 December 2026</time></dd></div>
+              <div><dt>Reading time</dt><dd>12 min</dd></div>
+              <div><dt>Category</dt><dd>Policy</dd></div>
+              <div><dt>Author</dt><dd>Tommaso Buonocore</dd></div>
+            </dl>
+            <p class="post-aside__label">Share</p>
+            <div class="post-aside__share">
+              <button type="button" data-share hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Share</span></button>
+              <a href="mailto:?subject=When is a clinical record truly anonymous?&amp;body=https://bilobe.eu/articles/anonymous-clinical-records.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
+              <button type="button" data-copy-link data-copied="Link copied"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copy link</span></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <!-- Italiano -->
+    <article class="post" data-lang-block="it" lang="it">
+      <header class="post-head">
+        <div class="wrap">
+          <nav class="breadcrumb" aria-label="Percorso">
+            <a href="../index.html">Home</a><span aria-hidden="true">/</span><a href="../insights.html">Approfondimenti</a>
+          </nav>
+          <p class="post-head__meta"><span>Normativa</span><time datetime="2026-12-11">11 dicembre 2026</time><span>12 min di lettura</span></p>
+          <h1 class="post-head__title">Quando una cartella clinica è davvero anonima?</h1>
+          <p class="post-head__lead">I dati sanitari possono rivelare l'identità di un paziente anche dopo la rimozione degli identificativi diretti. Ecco perché anonimizzare richiede molto più che cancellare nomi e codici fiscali.</p>
+          <div class="byline">
+            <div class="byline__photo person__photo"><img src="../images/team/tommaso-buonocore.png" alt="" width="56" height="56"></div>
+            <div><p class="byline__name">Tommaso Buonocore</p><p class="byline__role">CTO, co-fondatore</p></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap post-body">
+        <div class="prose">
+          <p>Rimuovere il nome, il cognome e il codice fiscale da una cartella clinica non significa renderla anonima.</p>
+          <p>Anche senza identificativi diretti, un insieme di informazioni apparentemente innocue può essere sufficiente a ricondurre a una persona. Età, professione, luogo di residenza, date degli eventi clinici e caratteristiche di una patologia possono diventare identificativi indiretti quando vengono considerate nel loro insieme.</p>
+          <p>Immaginiamo un caso, interamente inventato: una donna di 43 anni, insegnante di violino, residente in un comune di 2.000 abitanti, ricoverata a marzo per una rara patologia neurologica in seguito a un incidente stradale.</p>
+          <p>Nessun nome, nessun cognome, nessun codice fiscale. Eppure, per un collega, un vicino di casa o una persona che ha seguito la cronaca locale, questi dettagli potrebbero essere sufficienti per riconoscerla.</p>
+          <p>Una volta identificata la paziente, diventerebbe accessibile anche tutto il resto delle informazioni contenute nella cartella: anamnesi, diagnosi, terapie e comorbidità.</p>
+          <p>È questo il problema della re-identificazione: <strong>un dato sanitario può continuare a identificare una persona anche quando gli identificativi diretti sono stati rimossi.</strong></p>
+
+          <h2>Quasi-identificatori: informazioni innocue che, insieme, rivelano un'identità</h2>
+          <p>In ambito di protezione dei dati, si parla di <em>quasi-identificatori</em> (<em>quasi-identifiers</em>) per indicare attributi che, presi singolarmente, non identificano necessariamente una persona, ma che, combinati tra loro, possono restringere il campo fino a renderla riconoscibile.</p>
+          <p>Tra gli esempi più comuni troviamo:</p>
+          <ul>
+            <li>età e sesso;</li>
+            <li>CAP e area geografica di residenza;</li>
+            <li>date di nascita, ricovero e intervento;</li>
+            <li>professione e ruolo sociale;</li>
+            <li>diagnosi rare e condizioni cliniche insolite;</li>
+            <li>eventi personali o pubblici facilmente riconoscibili.</li>
+          </ul>
+          <p>Il rischio non è soltanto teorico. Uno studio basato sui dati del censimento statunitense del 2000 ha stimato che la combinazione di sesso, CAP e data di nascita completa rendesse unico il 63% dei residenti negli Stati Uniti.<sup class="fn"><a href="#nota-1" id="rif-1">1</a></sup> Un altro studio, pubblicato nel 2019, ha stimato che 15 attributi demografici fossero sufficienti per una re-identificazione corretta nel 99,98% dei casi.<sup class="fn"><a href="#nota-2" id="rif-2">2</a></sup></p>
+          <p>Questi risultati riguardano la popolazione statunitense e non possono essere trasferiti automaticamente al contesto italiano. Dimostrano però un principio generale: <strong>la combinazione di informazioni apparentemente anonime può avere un potere identificativo molto elevato.</strong></p>
+          <p>In ambito sanitario il problema è particolarmente rilevante, soprattutto quando si lavora con documenti clinici in formato testuale libero, come referti, lettere di dimissione e anamnesi.</p>
+          <p>In questi documenti, infatti, le informazioni identificative non sono necessariamente raccolte in campi strutturati. Possono essere disseminate nel testo, all'interno di descrizioni cliniche e riferimenti a eventi personali.</p>
+          <p>Alcuni esempi:</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th scope="col">Nel documento</th><th scope="col">Rischio di identificazione</th><th scope="col">Possibile intervento</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Data di nascita, ricovero o intervento</td><td>Permette di individuare momenti precisi e incrociarli con altre informazioni</td><td>Utilizzare fasce d'età, intervalli temporali o date traslate</td></tr>
+                <tr><td>Comune, CAP o reparto di provenienza</td><td>Restringe il numero di persone potenzialmente interessate</td><td>Generalizzare l'area geografica o rimuovere il dettaglio</td></tr>
+                <tr><td>Professione o ruolo pubblico</td><td>Può rendere riconoscibile una persona in una comunità ristretta</td><td>Rimuovere o generalizzare l'informazione</td></tr>
+                <tr><td>Diagnosi rara o quadro clinico insolito</td><td>Può identificare un individuo all'interno di una popolazione molto piccola</td><td>Valutare il caso, aggregare le informazioni o escludere il record</td></tr>
+                <tr><td>Incidenti, eventi di cronaca o parti gemellari</td><td>Può consentire collegamenti con notizie pubbliche o contenuti sui social media</td><td>Rimuovere i dettagli narrativi non necessari</td></tr>
+                <tr><td>Informazioni sui familiari</td><td>Può identificare il paziente o esporre dati personali di terzi</td><td>Rimuovere le informazioni non pertinenti allo scopo</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption"><b>Tabella 1.</b> Quasi-identificatori frequenti nel testo libero dei documenti clinici, il rischio che comportano e come trattarli. Fonte: Bilobe.</p>
+          <p>Il vero punto critico sono quindi le combinazioni rare. Un sistema che si limita a cercare nomi, cognomi e codici fiscali difficilmente può intercettarle: nessuno degli attributi, considerato isolatamente, sembra necessariamente identificativo.</p>
+
+          <h2>Anonimizzazione e pseudonimizzazione: una distinzione fondamentale</h2>
+          <p>Per comprendere le implicazioni del problema è necessario distinguere due concetti spesso confusi: anonimizzazione e pseudonimizzazione.</p>
+          <p>I dati effettivamente anonimi non sono più riconducibili a una persona fisica identificata o identificabile e, di conseguenza, escono dall'ambito di applicazione del GDPR.<sup class="fn"><a href="#nota-3" id="rif-3">3</a></sup></p>
+          <p>La pseudonimizzazione, invece, consiste nel sostituire gli identificativi diretti con altri elementi, come un codice univoco. I dati continuano a essere personali, anche se l'identità del soggetto non è immediatamente visibile.</p>
+          <p>Un esempio: sostituire il nome di un paziente con un codice alfanumerico può impedire di leggerne immediatamente l'identità, ma non elimina necessariamente la possibilità di riconoscerlo attraverso altre informazioni o collegando il codice ad altri archivi.</p>
+          <p>La distinzione ha conseguenze concrete.</p>
+          <p>Il Garante per la protezione dei dati personali l'ha ribadita nel provvedimento n. 710 del 23 settembre 2026, che ha disposto una sanzione di 7 milioni di euro nei confronti di IQVIA.<sup class="fn"><a href="#nota-4" id="rif-4">4</a></sup></p>
+          <p>Il caso riguardava dati relativi a circa un milione di pazienti di 800 medici di medicina generale. La sostituzione degli identificativi con codici non era sufficiente a garantire l'anonimato: la possibilità di seguire i singoli pazienti nel tempo e il livello di dettaglio delle informazioni consentivano, in determinate condizioni, la loro re-identificazione.</p>
+          <p>Anche la giurisprudenza europea ha contribuito a chiarire questo tema.</p>
+          <p>Con la sentenza del 4 settembre 2025 nella causa <em>EDPS contro SRB</em>, la Corte di giustizia dell'Unione europea ha precisato che un dato pseudonimizzato non è necessariamente un dato personale per qualsiasi soggetto che lo riceva.<sup class="fn"><a href="#nota-5" id="rif-5">5</a></sup> La valutazione dipende dalla concreta possibilità, per quel destinatario, di identificare la persona interessata attraverso mezzi ragionevolmente utilizzabili.</p>
+          <p>Gli obblighi di informazione si valutano però dal punto di vista di chi trasmette i dati, già al momento della raccolta. Un'organizzazione non può quindi liquidare la questione affermando che i dati saranno anonimi per il destinatario.</p>
+
+          <h3>Come valutare il rischio di re-identificazione</h3>
+          <p>La bozza di linee guida sull'anonimizzazione che il Comitato europeo per la protezione dei dati (EDPB) ha adottato per la consultazione pubblica nel 2026 propone tre criteri fondamentali per valutare se un insieme di dati possa essere considerato anonimo:<sup class="fn"><a href="#nota-6" id="rif-6">6</a></sup></p>
+          <ol>
+            <li><strong>Isolamento (<em>singling out</em>):</strong> è possibile individuare un singolo individuo attraverso una combinazione di attributi?</li>
+            <li><strong>Collegamento (<em>linkability</em>):</strong> è possibile associare un record a informazioni presenti in altri archivi, riconducibili alla stessa persona?</li>
+            <li><strong>Inferenza (<em>inference</em>):</strong> è possibile dedurre informazioni specifiche su un individuo a partire dai dati disponibili?</li>
+          </ol>
+          <p>Questi tre criteri aiutano a superare una valutazione superficiale, basata esclusivamente sulla presenza o assenza di identificativi diretti.</p>
+          <p>L'obiettivo non è dimostrare che nessuno, in nessuna circostanza, potrà mai identificare una persona. È valutare se l'identificazione sia ragionevolmente possibile, considerando le informazioni disponibili, il contesto e i mezzi che potrebbero essere utilizzati.</p>
+
+          <h2>Il compromesso tra anonimizzazione e valore clinico del dato</h2>
+          <p>Esiste un aspetto dell'anonimizzazione che spesso viene sottovalutato: proteggere completamente l'identità di una persona e conservare intatto il valore informativo dei suoi dati sono due obiettivi che possono entrare in conflitto.</p>
+          <p>Più si interviene sulle informazioni per ridurre il rischio di re-identificazione, più si rischia di perdere dettagli che, dal punto di vista clinico e scientifico, possono essere fondamentali.</p>
+          <p>Consideriamo, per esempio, il caso di un paziente affetto da una malattia rara. La sua età precisa, la successione degli eventi clinici, la risposta a una determinata terapia, la presenza di comorbidità e alcune caratteristiche specifiche della diagnosi possono rappresentare informazioni essenziali per uno studio scientifico.</p>
+          <p>Sono però proprio queste caratteristiche, soprattutto quando considerate insieme, a rendere il paziente potenzialmente riconoscibile.</p>
+          <p>Per ridurre il rischio si potrebbe generalizzare l'età, approssimare le date, eliminare le informazioni geografiche, semplificare la diagnosi e rimuovere i dettagli relativi alla storia clinica. Ma, procedendo in questa direzione, si rischia di eliminare anche le informazioni che rendono quel caso interessante per la ricerca.</p>
+          <p>Il problema diventa ancora più evidente quando si lavora su patologie rare, nelle quali la specificità del quadro clinico costituisce spesso il principale valore del dato.</p>
+          <p><strong>Un dato clinico completamente privato di ogni informazione potenzialmente distintiva potrebbe essere anche un dato privato di gran parte della sua utilità.</strong></p>
+          <p>È importante chiarire che anonimizzazione non significa necessariamente distruzione dell'informazione. Esistono tecniche che permettono di conservare una parte significativa del valore statistico e scientifico dei dati, attraverso aggregazione, generalizzazione selettiva e trasformazioni mirate. Il punto è che ogni trasformazione deve essere valutata anche per il suo impatto sull'utilizzabilità del dato.</p>
+          <p>Non esiste quindi una soluzione universale, né una trasformazione che garantisca contemporaneamente il massimo livello di protezione e la conservazione integrale del dettaglio clinico.</p>
+          <p>Il problema può essere letto come un equilibrio tra due dimensioni:</p>
+          <ul>
+            <li><strong>Privacy:</strong> quanto è difficile identificare nuovamente la persona a partire dai dati disponibili?</li>
+            <li><strong>Utilità:</strong> quanto rimangono significative le informazioni per la finalità clinica, scientifica o statistica per cui sono state raccolte?</li>
+          </ul>
+          <p>Ridurre ulteriormente il rischio di identificazione può richiedere una perdita progressiva di informazione. Al contrario, conservare tutti i dettagli originali può mantenere elevato il valore scientifico, ma anche aumentare il rischio di re-identificazione.</p>
+          <p>La sfida non consiste quindi nel rendere i dati anonimi a qualsiasi costo, ma nell'individuare una trasformazione proporzionata alla finalità d'uso e al rischio che si intende gestire.</p>
+          <p>Questo richiede una valutazione che non può essere esclusivamente tecnologica. Devono partecipare anche le persone che conoscono il significato clinico delle informazioni: medici, ricercatori, responsabili della protezione dei dati e specialisti dei sistemi informativi.</p>
+          <p>In altre parole, non basta sapere quali informazioni rimuovere. Bisogna sapere quali informazioni è possibile trasformare, quali devono essere conservate e quale perdita di dettaglio è accettabile rispetto all'obiettivo del trattamento.</p>
+          <p><strong>L'obiettivo non è ottenere il dataset più anonimo possibile, ma il miglior equilibrio possibile tra protezione delle persone e conservazione del valore dei dati, nel rispetto dei requisiti giuridici dell'anonimizzazione.</strong></p>
+          <p>È proprio in questo spazio che strumenti capaci di individuare i quasi-identificatori, suggerire generalizzazioni e valutare il rischio residuo possono fare la differenza.</p>
+
+          <h2>Prima di condividere dati clinici: cosa dovrebbe fare un ospedale?</h2>
+          <p>La domanda da porsi prima di trasferire dati sanitari non dovrebbe essere semplicemente «abbiamo rimosso i nomi?».</p>
+          <p>La domanda corretta è: <strong>chi riceverà questi dati, considerando le informazioni a sua disposizione, potrebbe identificare una delle persone interessate?</strong></p>
+          <p>Per rispondere è necessario adottare un processo di valutazione strutturato. Ecco alcuni passaggi fondamentali:</p>
+          <ol>
+            <li><strong>Limitare i dati allo stretto necessario.</strong> Ogni informazione trasmessa deve essere pertinente rispetto alla finalità dichiarata. I dettagli che non contribuiscono allo scopo dovrebbero essere esclusi.</li>
+            <li><strong>Individuare i quasi-identificatori.</strong> L'analisi deve riguardare sia i campi strutturati sia il testo libero dei documenti clinici. È proprio in quest'ultimo che possono nascondersi informazioni identificative difficili da intercettare.</li>
+            <li><strong>Generalizzare le informazioni.</strong> Date, età e luoghi possono essere trasformati in intervalli o categorie più ampie, quando il livello di dettaglio originale non è indispensabile.</li>
+            <li><strong>Gestire i casi rari.</strong> Diagnosi poco frequenti, quadri clinici insoliti e combinazioni di attributi particolarmente specifiche richiedono una valutazione dedicata. In alcuni casi può essere necessario aggregare le informazioni, ridurne il dettaglio o escludere il record.</li>
+            <li><strong>Considerare il destinatario.</strong> Il rischio dipende anche dalle informazioni esterne a cui il destinatario può accedere, dagli archivi che può consultare e dalle conoscenze che può ragionevolmente utilizzare.</li>
+            <li><strong>Documentare la valutazione con il DPO.</strong> Se non è possibile dimostrare che i dati siano effettivamente anonimi, è necessario trattarli come dati personali e individuare le garanzie applicabili: base giuridica, informativa, eventuale valutazione d'impatto e accordi sul trattamento.</li>
+            <li><strong>Valutare alternative al trasferimento.</strong> In alcuni progetti può essere preferibile portare gli strumenti di analisi dove risiedono i dati, anziché trasferire i dati verso un ambiente esterno.</li>
+          </ol>
+          <p>Queste decisioni non possono prescindere dalla finalità per cui i dati vengono utilizzati. Una trasformazione accettabile per produrre statistiche epidemiologiche aggregate potrebbe non esserlo per uno studio sull'evoluzione di una malattia rara, dove la sequenza temporale degli eventi e le caratteristiche individuali del quadro clinico sono essenziali.</p>
+          <p>La valutazione deve quindi considerare contemporaneamente il rischio di re-identificazione e la perdita di informazione introdotta dalle trasformazioni.</p>
+          <p><strong>Non basta misurare quanto dato è stato rimosso: bisogna capire quanto valore clinico è stato conservato.</strong></p>
+
+          <h2>Moss Anonymizer: supportare l'anonimizzazione dei documenti clinici</h2>
+          <p>È in questo contesto che si inserisce <strong>Moss Anonymizer</strong>, la soluzione sviluppata da Bilobe per assistere le organizzazioni sanitarie nell'anonimizzazione dei dati biomedici.</p>
+          <p>Moss è progettato per andare oltre la semplice individuazione di nomi, cognomi e altri identificativi diretti. Supporta il processo di anonimizzazione attraverso tre funzionalità principali:</p>
+          <ul>
+            <li><strong>Individuazione dei quasi-identificatori:</strong> identifica informazioni potenzialmente rivelatrici anche quando non costituiscono identificativi diretti.</li>
+            <li><strong>Generalizzazione dei concetti:</strong> trasforma informazioni specifiche in categorie più ampie, facendo riferimento a ontologie di dominio.</li>
+            <li><strong>Valutazione del rischio residuo:</strong> con l'attivazione della componente di IA agentica, supporta il calcolo del rischio di re-identificazione dei dati dopo le trasformazioni.</li>
+          </ul>
+          <p>Queste funzionalità sono particolarmente importanti quando si lavora con documenti clinici, perché consentono di affrontare il problema considerando non soltanto gli identificativi diretti, ma anche le informazioni indirette e il loro contesto.</p>
+          <p>La generalizzazione, in particolare, non dovrebbe essere interpretata come una semplice cancellazione di contenuti. La possibilità di ricondurre un'informazione specifica a una categoria più ampia permette di intervenire sul livello di dettaglio, cercando di preservare il significato clinico dell'informazione.</p>
+          <p>È importante chiarire il ruolo dello strumento: <strong>Moss non certifica autonomamente l'anonimato di un dataset e non sostituisce la valutazione dell'organizzazione.</strong></p>
+          <p>Fornisce un supporto tecnologico a chi deve effettuare l'analisi, individuare gli elementi critici, valutare le trasformazioni possibili e documentare le decisioni.</p>
+          <p>La responsabilità della valutazione finale rimane in capo all'organizzazione che tratta i dati.</p>
+
+          <h3>Un'architettura adattabile all'infrastruttura dell'ente</h3>
+          <p>Anche il modo in cui viene eseguita l'analisi è importante. I dati clinici sono informazioni particolarmente delicate e l'architettura tecnologica deve tenere conto delle politiche di sicurezza e delle infrastrutture già presenti nell'organizzazione.</p>
+          <p>La componente agentica di Moss può essere integrata secondo diversi scenari:</p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th scope="col">Infrastruttura disponibile</th><th scope="col">Dove viene eseguito il modello</th><th scope="col">Aspetti da considerare</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Hardware disponibile presso l'ente</td><td>Direttamente nell'infrastruttura locale</td><td>I dati rimangono all'interno dell'organizzazione</td></tr>
+                <tr><td>Accordo con un fornitore esterno</td><td>Presso il fornitore già utilizzato, con cui Moss si integra</td><td>Verificare che gli accordi esistenti comprendano anche questo trattamento</td></tr>
+                <tr><td>Nessuna infrastruttura o convenzione disponibile</td><td>Su modelli ospitati direttamente da Bilobe, in un datacenter ad alta affidabilità</td><td>Prevedere un accordo diretto con Bilobe</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-caption"><b>Tabella 2.</b> Scenari di integrazione della componente agentica di Moss Anonymizer. Fonte: Bilobe.</p>
+          <p>Negli ultimi due scenari, i dati da analizzare vengono trasferiti all'esterno dell'ospedale prima che sia completato il processo di anonimizzazione.</p>
+          <p>Questo passaggio è fondamentale dal punto di vista della protezione dei dati: durante il trasferimento e l'analisi, le informazioni devono ancora essere considerate dati personali. È quindi necessario predisporre gli accordi sul trattamento e le relative garanzie, prima di procedere.</p>
+          <p>Per conoscere meglio il funzionamento di Moss Anonymizer è disponibile una <strong>demo basata su dati sintetici</strong>, accessibile sul sito <a href="https://moss.bilobe.eu" target="_blank" rel="noopener">moss.bilobe.eu</a>.</p>
+
+          <h2>Proteggere i pazienti, valorizzare i dati clinici</h2>
+          <p>La protezione della riservatezza dei pazienti e la possibilità di utilizzare i dati clinici per la ricerca, l'innovazione e lo sviluppo di nuovi servizi sanitari non sono obiettivi incompatibili.</p>
+          <p>Per conciliarli servono però strumenti adeguati, processi verificabili e competenze diverse che lavorino insieme: professionisti sanitari, DPO, responsabili IT, ricercatori e sviluppatori di tecnologie per l'elaborazione del linguaggio clinico.</p>
+          <p>Bilobe lavora allo sviluppo di soluzioni di intelligenza artificiale affidabili, progettate per rispettare le normative sul trattamento dei dati clinici.</p>
+          <p>Per questo siamo interessati a collaborare con <strong>ospedali, centri di ricerca e aziende</strong> che vogliano affrontare concretamente il problema dell'anonimizzazione dei dati sanitari.</p>
+          <p>Un possibile punto di partenza è un progetto pilota su una tipologia specifica di documenti clinici, con l'analisi dei quasi-identificatori e la valutazione del rischio di re-identificazione integrate fin dalle prime fasi.</p>
+          <p>L'obiettivo è costruire insieme un processo che permetta di proteggere i pazienti senza rinunciare al valore informativo dei dati.</p>
+          <p><strong>Se la vostra organizzazione sta affrontando questa sfida, parliamone.</strong> Scriveteci a <a href="mailto:info@bilobe.eu">info@bilobe.eu</a>.</p>
+
+          <section class="footnotes">
+            <h2>Note</h2>
+            <ol>
+              <li id="nota-1">Golle P. <a href="https://crypto.stanford.edu/~pgolle/papers/census.html" target="_blank" rel="noopener">Revisiting the uniqueness of simple demographics in the US population</a>. Proceedings of the 5th ACM Workshop on Privacy in Electronic Society (WPES), 2006. <a href="#rif-1" aria-label="Torna al testo">↩</a></li>
+              <li id="nota-2">Rocher L, Hendrickx JM, de Montjoye YA. <a href="https://doi.org/10.1038/s41467-019-10933-3" target="_blank" rel="noopener">Estimating the success of re-identifications in incomplete datasets using generative models</a>. Nature Communications 2019;10:3069. <a href="#rif-2" aria-label="Torna al testo">↩</a></li>
+              <li id="nota-3">Regolamento (UE) 2016/679 (GDPR), considerando 26 sulle informazioni anonime e articolo 4, paragrafo 5, sulla pseudonimizzazione. <a href="#rif-3" aria-label="Torna al testo">↩</a></li>
+              <li id="nota-4">Garante per la protezione dei dati personali, provvedimento n. 710 del 23 settembre 2026. <a href="https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/10302141" target="_blank" rel="noopener">Comunicato stampa del 2 ottobre 2026</a>. <a href="#rif-4" aria-label="Torna al testo">↩</a></li>
+              <li id="nota-5">Corte di giustizia dell'Unione europea, sentenza del 4 settembre 2025, <a href="https://curia.europa.eu/juris/liste.jsf?num=C-413/23&amp;language=it" target="_blank" rel="noopener"><em>Garante europeo della protezione dei dati contro Comitato di risoluzione unico</em>, causa C-413/23 P</a>. <a href="#rif-5" aria-label="Torna al testo">↩</a></li>
+              <li id="nota-6">European Data Protection Board. <a href="https://www.edpb.europa.eu/system/files_en?file=2026-09%2Fedpb_guidelines_202602_anonymisation_v1_en_0.pdf" target="_blank" rel="noopener">Guidelines 02/2026 on anonymisation</a>, versione 1.0, adottate per la consultazione pubblica il 7 luglio 2026 (in inglese). <a href="#rif-6" aria-label="Torna al testo">↩</a></li>
+            </ol>
+          </section>
+        </div>
+
+        <aside class="post-aside" aria-label="Dettagli dell'articolo">
+          <div class="post-aside__inner">
+            <p class="post-aside__label">Dettagli</p>
+            <dl class="post-aside__meta">
+              <div><dt>Pubblicato</dt><dd><time datetime="2026-12-11">11 dicembre 2026</time></dd></div>
+              <div><dt>Tempo di lettura</dt><dd>12 min</dd></div>
+              <div><dt>Categoria</dt><dd>Normativa</dd></div>
+              <div><dt>Autore</dt><dd>Tommaso Buonocore</dd></div>
+            </dl>
+            <p class="post-aside__label">Condividi</p>
+            <div class="post-aside__share">
+              <button type="button" data-share hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Condividi</span></button>
+              <a href="mailto:?subject=Quando una cartella clinica è davvero anonima?&amp;body=https://bilobe.eu/articles/anonymous-clinical-records.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email</span></a>
+              <button type="button" data-copy-link data-copied="Link copiato"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copia link</span></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <section class="journal journal--related" aria-labelledby="related-title">
+      <div class="wrap">
+        <div class="journal__head">
+          <h2 class="journal__heading" id="related-title"><span data-i18n="more_from">More from Bilobe</span></h2>
+          <a class="journal__all" href="../insights.html"><span data-i18n="insights_view_all">All insights</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="journal__list">
+        <article class="journal__item">
+          <a class="journal__link" href="anonymising-clinical-text.html">
+            <p class="journal__meta"><span data-i18n="tag_technology">Technology</span><time datetime="2026-12-05" data-i18n="date7">5 December 2026</time></p>
+            <h3 class="journal__title" data-i18n="insight7_h3">Anonymising clinical text: why removing the names is not enough</h3>
+            <p class="journal__excerpt" data-i18n="insight7_p">Names are the easy part. Brand-name drugs, rare diagnoses and lab values can identify a patient too. How to pseudonymise clinical text safely.</p>
+            <span class="journal__more"><span data-i18n="read_more">Read article</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </article>
+        <article class="journal__item">
+          <a class="journal__link" href="xai-clinical.html">
+            <p class="journal__meta"><span data-i18n="tag_research">Research</span><time datetime="2025-03-10" data-i18n="date1">10 March 2025</time></p>
+            <h3 class="journal__title" data-i18n="insight1_h3">Explainable AI in clinical decision support</h3>
+            <p class="journal__excerpt" data-i18n="insight1_p">How XAI techniques are reshaping clinician trust, and why transparency is the next frontier for medical AI adoption.</p>
+            <span class="journal__more"><span data-i18n="read_more">Read article</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </article>
+        <article class="journal__item">
+          <a class="journal__link" href="eu-ai-act.html">
+            <p class="journal__meta"><span data-i18n="tag_policy">Policy</span><time datetime="2025-02-18" data-i18n="date2">18 February 2025</time></p>
+            <h3 class="journal__title" data-i18n="insight2_h3">EU AI Act: what it means for healthtech startups</h3>
+            <p class="journal__excerpt" data-i18n="insight2_p">A practical guide to the new EU AI Act requirements for high-risk medical AI systems, from risk classification to conformity assessment.</p>
+            <span class="journal__more"><span data-i18n="read_more">Read article</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
+        </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="site-footer__top">
+        <a href="../index.html" class="site-footer__brand" aria-label="Bilobe, home">
+          <img src="../assets/logos/bilobe-logo-completo-reversed.svg" alt="Bilobe. Trustworthy. For healthcare. European." width="260" height="83">
+        </a>
+        <div class="site-footer__trust">
+          <p class="secure-badge">
+            <svg class="secure-badge__lock" viewBox="0 0 48 58" aria-hidden="true">
+              <defs><linearGradient id="secure-badge-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8cd687"/><stop offset="1" stop-color="#30b092"/></linearGradient></defs>
+              <path class="secure-badge__shackle" d="M12 27V17a12 12 0 0 1 24 0v10"/>
+              <rect x="3" y="25" width="42" height="31" rx="7" fill="url(#secure-badge-fill)"/>
+              <path class="secure-badge__check" d="m15 41 6 6 12-12"/>
+            </svg>
+            <span class="secure-badge__text"><b>Secure</b><span>SSL encryption</span></span>
+          </p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="site-footer__nav">
+          <li><a href="../index.html#products" data-i18n="nav_products">Products</a></li>
+          <li><a href="../index.html#capabilities" data-i18n="nav_features">Features</a></li>
+          <li><a href="../index.html#about" data-i18n="nav_about">About</a></li>
+          <li><a href="../index.html#people" data-i18n="nav_people">People</a></li>
+          <li><a href="../insights.html" data-i18n="nav_insights">Insights</a></li>
+          <li><a href="../index.html#get-in-touch" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="site-footer__legal">Bilobe SRL · Via Ferrata 5, 27100 Pavia (PV), Italia · P.IVA/C.F. 03039860188 · REA PV-341149 · Capitale sociale € 10.000 ·
+        <a href="mailto:info@bilobe.eu">info@bilobe.eu</a> · PEC <a href="mailto:bilobe@namirialpec.it">bilobe@namirialpec.it</a></p>
+      <p class="site-footer__copy"><span>© 2026 Bilobe SRL</span><a href="../privacy.html" data-i18n="footer_privacy">Privacy &amp; cookies</a><a href="#" data-consent-open hidden data-i18n="footer_cookie_settings">Cookie settings</a></p>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+  <script src="../assets/js/chrome.js" defer></script>
+  <script src="../assets/js/consent.js" defer></script>
+</body>
+
+</html>
