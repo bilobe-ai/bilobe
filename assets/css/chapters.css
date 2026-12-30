@@ -36,9 +36,11 @@
 .chapters__panel--light { background: var(--surface-raised); color: var(--ink); }
 
 .chapters__intro-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: end; }
-.chapters__intro-grid > :first-child { grid-column: 1 / span 7; }
+.chapters__intro-grid > :first-child { grid-column: 1 / span 8; }
 .chapters__intro-side { grid-column: 9 / span 4; }
-.chapters__panel--intro .chapters__title { font-size: clamp(44px, 5.4vw, 80px); }
+/* On phones under 408px the size follows the width, so "Born from 40 years" stays on one line. */
+.chapters__panel--intro .chapters__title { font-size: clamp(min(44px, 10.8vw), 5.4vw, 80px); }
+.chapters__panel--intro .chapters__title span { text-wrap: balance; }
 .chapters__intro-text { margin: 0; font: 400 18px/28px var(--font-sans); color: var(--ink-muted); }
 .chapters__hint { display: inline-flex; align-items: center; gap: var(--space-3); margin: var(--space-8) 0 0; font: 600 12px/16px var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
 .chapters__hint svg { width: 48px; height: 24px; fill: none; stroke: var(--lagoon); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; animation: chapters-nudge 1.6s ease-in-out infinite; }
