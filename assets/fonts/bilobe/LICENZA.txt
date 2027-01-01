@@ -1,0 +1,81 @@
+BILOBE STUDIO P04
+Licenza proprietaria a uso riservato di Bilobe SRL
+Edizione 1.0  /  Software tipografico 0.406
+
+© Bilobe SRL. Tutti i diritti riservati.
+All rights reserved. No independent third-party use is licensed.
+Only the technical copies required to view and use Bilobe SRL’s own
+content and products are permitted, subject to mandatory law.
+
+1. Oggetto e titolare
+Queste condizioni disciplinano il software tipografico Bilobe Studio P04
+e Bilobe Studio P04 Originale, inclusi i rispettivi file, le tabelle,
+i glifi, le varianti e le conversioni di formato. Bilobe SRL (la Società)
+si riserva tutti i diritti di utilizzazione economica di sua spettanza.
+Nessuna licenza sul marchio o sul logo deriva da queste condizioni.
+IBM Plex Sans e Lora sono esclusi: restano soggetti alle rispettive
+licenze SIL Open Font License 1.1.
+
+2. Uso aziendale esclusivo
+Solo la Società può utilizzare i caratteri per comporre testi e creare
+materiali, anche commerciali. Possono operare sui file soltanto le persone
+interne espressamente autorizzate da Bilobe SRL, nei limiti del loro
+incarico, per le sole attività della Società e in ambienti da essa
+controllati. L'autorizzazione è personale, revocabile, non trasferibile
+e non sublicenziabile. Non comprende progetti personali, lavori per altri
+committenti o attività di altre società.
+La Società può conservare copie di sicurezza, installare, adattare e
+convertire i file per i propri usi interni. I file sorgente e desktop
+restano interni. Clienti, fornitori, agenzie, partner e soci non ricevono
+diritti autonomi sui font in virtù del loro rapporto con la Società.
+
+3. Destinazione delle due famiglie
+Bilobe Studio P04 è il carattere per titoli e comunicazione aziendale.
+La Società può utilizzarlo nei propri siti e prodotti, ivi comprese le
+applicazioni web e quelle distribuite come software.
+Bilobe Studio P04 Originale è riservato al lavoro interno sul logotipo.
+Non è destinato alla pubblicazione come webfont, all'inclusione nelle
+applicazioni distribuite o alla consegna a terzi. Il marchio pubblico si
+riproduce mediante il file vettoriale ufficiale, senza ricomporlo a testo.
+
+4. Visualizzazione nei siti e nei prodotti Bilobe
+La Società può servire la versione WOFF2 di Bilobe Studio P04 nei siti e
+nelle applicazioni web sotto il suo controllo. Può includere P04 nei
+propri prodotti installabili come risorsa integrata e non come carattere
+da installare separatamente sul sistema dell'utilizzatore.
+A chi consulta i contenuti o usa i prodotti sono consentiti la normale
+fruizione e le copie tecniche strettamente necessarie al loro funzionamento,
+inclusa la cache del browser. Questo non attribuisce al destinatario il
+diritto di estrarre o installare il font, comporre testi al di fuori del
+prodotto, usarlo in altri ambienti o renderlo disponibile ad altri.
+L'accessibilità tecnica di un file non autorizza il riuso.
+
+5. Materiali finiti
+La Società può pubblicare e condividere immagini, stampe, video, testi
+composti, grafica vettoriale e altri materiali finiti che non includano
+il software tipografico riutilizzabile. Il destinatario non acquisisce
+alcun diritto autonomo sui font. Per i PDF e le presentazioni esterne,
+non incorporare i file dei caratteri proprietari senza specifica
+autorizzazione scritta di Bilobe SRL. Per documenti accessibili con testo
+selezionabile usare, ove opportuno, le famiglie di terzi escluse al punto 1.
+
+6. Divieti
+Al di fuori degli usi espressamente consentiti, è vietato a terzi, anche
+a titolo gratuito e per usi personali o non commerciali:
+- copiare, estrarre, installare o riutilizzare i file, in tutto o in parte;
+- modificarli, convertirli, ricavarne altri font o utilizzarne i glifi
+  per costruire un carattere o un alfabeto riutilizzabile;
+- vendere, cedere, concedere in licenza, condividere o pubblicare i file,
+  anche in repository pubblici, librerie di font o pacchetti di risorse;
+- incorporarli in documenti, siti o prodotti diversi da quelli autorizzati
+  o richiamarli da siti di terzi mediante collegamento diretto;
+- rimuovere o alterare gli avvisi di titolarità e le condizioni d'uso.
+Il possesso di una copia non costituisce un'autorizzazione al suo uso.
+
+7. Cessazione e salvaguardie
+Alla cessazione dell'autorizzazione interna, l'utilizzatore interrompe
+l'uso e restituisce o elimina le copie sotto il proprio controllo, salvo
+obblighi di conservazione previsti dalla legge. Restano in ogni caso
+salvi i diritti e le eccezioni inderogabili previsti dalla legge.
+Queste condizioni disciplinano l'uso dei file: non costituiscono un atto
+di cessione dei diritti d'autore.

@@ -7,7 +7,7 @@
    (viewBox 0 0 240 240, shapes with pathLength="1"), .chapters__copy (.chapters__tagline,
    .chapters__desc) and ul.chapters__list. The script adds nav.chapters__progress. */
 
-.chapters__title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(36px, 4vw, 56px); line-height: 1.07; letter-spacing: -0.01em; color: var(--ink); }
+.chapters__title { margin: 0; color: var(--ink); }
 .chapters__title span { display: block; }
 .chapters__title-accent { color: var(--lagoon); }
 .chapters__eyebrow { margin: 0 0 var(--space-6); color: var(--ink-muted); }
@@ -15,8 +15,8 @@
 .chapters__list { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
 .chapters__list li { display: grid; grid-template-columns: 20px 1fr; gap: 2px var(--space-3); }
 .chapters__list-icon { grid-row: 1 / span 2; width: 20px; height: 20px; margin-top: 2px; fill: none; stroke: var(--leaf); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.chapters__list b { font: 600 16px/24px var(--font-sans); color: inherit; }
-.chapters__list span { font: 400 15px/23px var(--font-sans); color: var(--ink-muted); }
+.chapters__list b { font: var(--type-ui-strong); color: inherit; }
+.chapters__list span { font: var(--type-meta); color: var(--ink-muted); }
 
 .chapters { position: relative; padding: 0; background: var(--surface); }
 .chapters__pin { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); overflow: hidden; }
@@ -38,11 +38,8 @@
 .chapters__intro-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); align-items: end; }
 .chapters__intro-grid > :first-child { grid-column: 1 / span 8; }
 .chapters__intro-side { grid-column: 9 / span 4; }
-/* On phones under 408px the size follows the width, so "Born from 40 years" stays on one line. */
-.chapters__panel--intro .chapters__title { font-size: clamp(min(44px, 10.8vw), 5.4vw, 80px); }
-.chapters__panel--intro .chapters__title span { text-wrap: balance; }
-.chapters__intro-text { margin: 0; font: 400 18px/28px var(--font-sans); color: var(--ink-muted); }
-.chapters__hint { display: inline-flex; align-items: center; gap: var(--space-3); margin: var(--space-8) 0 0; font: 600 12px/16px var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); }
+.chapters__intro-text { margin: 0; font: var(--type-body-lg); color: var(--ink-muted); }
+.chapters__hint { display: inline-flex; align-items: center; gap: var(--space-3); margin: var(--space-8) 0 0; color: var(--ink); }
 .chapters__hint svg { width: 48px; height: 24px; fill: none; stroke: var(--lagoon); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; animation: chapters-nudge 1.6s ease-in-out infinite; }
 @keyframes chapters-nudge { 50% { transform: translateX(8px); } }
 
@@ -55,8 +52,8 @@
   align-items: end;
 }
 .chapters__titles { grid-column: 1 / span 8; transform: translateX(calc(var(--d, 0) * 22vw)); }
-.chapters__kicker { margin: 0 0 var(--space-4); font: 600 12px/16px var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.75; }
-.chapters__name { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(56px, 7.4vw, 120px); line-height: 0.98; letter-spacing: -0.015em; }
+.chapters__kicker { margin: 0 0 var(--space-4); opacity: 0.75; }
+.chapters__name { margin: 0; }
 .chapters__name span { display: block; }
 .chapters__panel--deep .chapters__name span + span, .chapters__panel--teal .chapters__name span + span { color: var(--lime); }
 .chapters__panel--light .chapters__name span + span { color: var(--lagoon); }
@@ -79,8 +76,8 @@
 .chapters__panel--light .chapters__mark { color: var(--lagoon); }
 
 .chapters__copy { grid-column: 1 / span 5; }
-.chapters__tagline { margin: 0 0 var(--space-3); font: 600 20px/28px var(--font-sans); }
-.chapters__desc { margin: 0; font: 400 17px/27px var(--font-sans); opacity: 0.86; }
+.chapters__tagline { margin: 0 0 var(--space-3); font: var(--type-heading-sm); }
+.chapters__desc { margin: 0; font: var(--type-body); font-size: 1.0625rem; opacity: 0.86; }
 
 .chapters .chapters__list { grid-column: 7 / span 6; margin: 0; }
 .chapters .chapters__list li { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(.16, 1, .3, 1); }
@@ -111,7 +108,7 @@
   border-radius: var(--radius-pill);
   background: none;
   color: var(--ink-muted);
-  font: 600 13px/18px var(--font-sans);
+  font: 600 0.8125rem/1.3846 var(--font-sans);
   cursor: pointer;
 }
 .chapters__progress button[aria-current="true"] { color: var(--ink); background: var(--surface-raised); }
@@ -157,7 +154,12 @@
 .chapters__panel--photo .chapters__titles,
 .chapters__panel--photo .chapters__copy,
 .chapters__panel--photo .chapters__list { grid-column: 1 / span 6; }
-.chapters__panel--photo .chapters__name { font-size: clamp(48px, 6.2vw, 100px); }
+
+/* Short laptop screens: keep the last point clear of the chapter buttons. */
+@media (max-height: 800px) {
+  .chapters:not(.chapters--static) .chapters__panel--photo .chapters__grid { row-gap: 20px; margin-bottom: 52px; }
+  .chapters:not(.chapters--static) .chapters__panel--photo .chapters__kicker { margin-bottom: var(--space-2); }
+}
 
 /* Soft mint glow on the light grounds (the brand's light glow, #d9efe8). */
 .chapters__panel--intro { background: radial-gradient(50% 60% at 82% 62%, rgba(217, 239, 232, 0.9) 0%, rgba(217, 239, 232, 0) 70%), var(--surface); }

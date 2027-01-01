@@ -4,3 +4,8 @@
 CLAUDE.md
 website-kit
 _authoring
+
+# Bilobe Studio P04: only the WOFF2 file is served; the kit archive and desktop formats stay out
+Bilobe_Studio_P04*.zip
+assets/fonts/bilobe/*.ttf
+assets/fonts/bilobe/*.otf
